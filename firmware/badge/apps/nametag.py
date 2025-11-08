@@ -114,7 +114,6 @@ class App(BaseApp):
                 self.username = self.p.text_box.get_text().strip()
                 self.badge.config.set("nametag", self.username)
                 self.badge.config.flush()
-                self.badge.write_to_dingus(self.username)
                 self.p.infobar_left.set_text(f"Hello, My Name Is: {self.username}")
                 self.p.close_text_box()
                 self.p.set_menubar_button_label(4, "Home")
@@ -435,7 +434,6 @@ class App(BaseApp):
         except Exception:
             self.image_path = "images/headshots/wrencher.png"
         self.p.create_infobar([f"Hello, My Name Is: {self.username}", "Nametag App"])
-        self.badge.write_to_dingus(self.username)
         self.p.create_content()
         self.p.create_menubar(["Name", "Pick Img", "Fullscreen", "", "Home"])
         # Build content: image on the left (rounded), name label to the right. No scaling.

@@ -63,12 +63,6 @@ class Badge:
         # Create task to run to check hardware, and update singleton reference
         self.task = aio.create_task(self.run())
 
-    def write_to_dingus(self, buffer):
-        if (0x69 in self.sao_i2c.scan()):
-            buffer = buffer.upper()[:32]
-            buffer += ' ' * (32 - len(buffer))
-            self.sao_i2c.writeto_mem(0x69, 0, buffer)
-
     async def run(self):
         print("Running badge task...")
         while True:
